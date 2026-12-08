@@ -612,12 +612,15 @@
 
   @media (max-width: 768px) {
     nav ul { display: none; }
+    nav ul.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: #080c10; padding: 24px; }
+    .menu-btn { display: block !important; }
     .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
     .how-grid::before { display: none; }
     .fg-row { grid-template-columns: 1fr; }
     .hero-stats { gap: 32px; }
     footer { flex-direction: column; text-align: center; }
   }
+  .menu-btn { display:none; background:none; border:0; color:#fff; font-size:1.5rem; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -627,6 +630,7 @@
   <div class="logo">
     EnkayDataPro
   </div>
+  <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('nav ul').classList.toggle('open')">☰</button>
   <ul>
     <li><a href="#services">Services</a></li>
     <li><a href="#portfolio">Portfolio</a></li>
@@ -641,17 +645,17 @@
   <div class="hero-inner">
     <div class="hero-eyebrow"><span class="dot"></span> End-to-End Data Solutions</div>
     <h1>
-          Freelance Data Analyst
-          <span class="line2">for Businesses &amp;</span>
-          <span class="line3">Researchers Worldwide</span>
+          Data Analysis,
+          <span class="line2">GIS &amp; Data Science</span>
+          <span class="line3">for Clients Worldwide</span>
         </h1>
-    <p class="hero-desc">Hire an expert data analyst for Power BI dashboards, SQL analysis, Python data science, Excel reporting, and research data services. Trusted by businesses and researchers worldwide. Remote-ready, fast turnaround.</p>
+    <p class="hero-desc">Data analysis, GIS mapping and data science for businesses and researchers. Power BI dashboards, SQL, Python, Excel and spatial analysis. Remote-ready, fast turnaround.</p>
     <div class="hero-btns">
-      <a href="#contact" class="btn-teal">Start a Project →</a>
+      <a href="#contact" class="btn-teal">Request a Quote →</a>
       <a href="#services" class="btn-ghost">Explore Services</a>
     </div>
     <div class="hero-stats">
-      <div><div class="stat-n">6+</div><div class="stat-l">Data Services</div></div>
+      <div><div class="stat-n">7</div><div class="stat-l">Data Services</div></div>
       <div><div class="stat-n">3+</div><div class="stat-l">Years Experience</div></div>
       
       <div><div class="stat-n">100%</div><div class="stat-l">Remote Ready</div></div>
@@ -663,6 +667,7 @@
 <div class="ticker">
   <div class="ticker-inner">
     <span class="ticker-item">Data Analytics</span><span class="ticker-sep">✦</span>
+    <span class="ticker-item">GIS Mapping</span><span class="ticker-sep">✦</span>
     <span class="ticker-item">Data Engineering</span><span class="ticker-sep">✦</span>
     <span class="ticker-item">Data Science</span><span class="ticker-sep">✦</span>
     <span class="ticker-item">Power BI Dashboards</span><span class="ticker-sep">✦</span>
@@ -672,6 +677,7 @@
     <span class="ticker-item">Reporting & Visualisation</span><span class="ticker-sep">✦</span>
     <!-- repeat for seamless scroll -->
     <span class="ticker-item">Data Analytics</span><span class="ticker-sep">✦</span>
+    <span class="ticker-item">GIS Mapping</span><span class="ticker-sep">✦</span>
     <span class="ticker-item">Data Engineering</span><span class="ticker-sep">✦</span>
     <span class="ticker-item">Data Science</span><span class="ticker-sep">✦</span>
     <span class="ticker-item">Power BI Dashboards</span><span class="ticker-sep">✦</span>
@@ -764,6 +770,18 @@
       </div>
       <div class="svc-line"></div>
     </div>
+    <div class="svc">
+      <div class="svc-num">07</div>
+      <span class="svc-icon">🗺️</span>
+      <h3>GIS &amp; Spatial Analysis</h3>
+      <p>Maps and spatial analysis from location and borehole data, for environmental, geoscience and planning work.</p>
+      <div class="svc-tags">
+        <span class="svc-tag">Mapping</span>
+        <span class="svc-tag">Spatial Data</span>
+        <span class="svc-tag">Python</span>
+      </div>
+      <div class="svc-line"></div>
+    </div>
   </div>
 </section>
 
@@ -804,6 +822,15 @@
   <div class="s-title">Portfolio Projects</div>
   <p class="s-sub">Real data projects. Real results.</p>
   <div class="portfolio-grid">
+    <div class="pcard">
+      <div class="pcard-top" style="background:url(gis-plume-map.png) center/cover"><span class="pcard-chip">Python</span></div>
+      <div class="pcard-body">
+        <div class="pcard-tool">GIS &amp; Spatial Analysis</div>
+        <h3>Soil Contaminant Plume Mapping</h3>
+        <p>Concentration map interpolated from borehole points. Demonstration project using simulated data.</p>
+        <p style="margin-top:12px"><a href="gis-plume-map.png" style="color:#00c2a8">View the map →</a></p>
+      </div>
+    </div>
     <div class="pcard">
       <div class="pcard-top g1">📊<span class="pcard-chip">Excel</span></div>
       <div class="pcard-body">
@@ -998,15 +1025,16 @@
     <div class="contact-form">
       <h3>Start a Project</h3>
       <div class="fg-row">
-        <div class="fg"><label>Your Name</label><input type="text" placeholder="Full name"></div>
-        <div class="fg"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+        <div class="fg"><label>Your Name</label><input type="text" id="f-name" placeholder="Full name"></div>
+        <div class="fg"><label>Email</label><input type="email" id="f-email" placeholder="your@email.com"></div>
       </div>
       <div class="fg">
         <label>Service Required</label>
-        <select>
+        <select id="f-service">
           <option>Data Analytics & Reporting</option>
           <option>Data Engineering / Pipelines</option>
           <option>Data Science &amp; Modelling</option>
+          <option>GIS &amp; Spatial Analysis</option>
           <option>Power BI Dashboard</option>
           <option>Data Cleaning & Entry</option>
           <option>Research & Insights</option>
@@ -1015,11 +1043,12 @@
       </div>
       <div class="fg">
         <label>Tell Us About Your Project</label>
-        <textarea placeholder="Describe your data, what you need, and your timeline..."></textarea>
+        <textarea id="f-msg" placeholder="Describe your data, what you need, and your timeline..."></textarea>
       </div>
-      <button class="btn-teal" style="width:100%; border:none; cursor:pointer; font-family:'Syne',sans-serif; font-size:1rem; padding:15px;">
+      <button type="button" onclick="sendBrief()" class="btn-teal" style="width:100%; border:none; cursor:pointer; font-family:'Syne',sans-serif; font-size:1rem; padding:15px;">
         Send Project Brief →
       </button>
+      <p style="font-size:.8rem;color:#8a94a6;margin-top:10px">Opens your email app with your brief filled in. Press send there.</p>
     </div>
   </div>
 </section>
@@ -1037,5 +1066,14 @@
   </div>
 </footer>
 
+<script>
+function sendBrief(){
+  const v=id=>document.getElementById(id).value.trim();
+  if(!v('f-name')||!v('f-email')||!v('f-msg')){alert('Please add your name, email and project details.');return;}
+  location.href='mailto:enkaydatapro@gmail.com?subject='+encodeURIComponent('Project brief: '+v('f-service'))+
+   '&body='+encodeURIComponent('Name: '+v('f-name')+'\nEmail: '+v('f-email')+'\n\n'+v('f-msg'));
+}
+document.querySelectorAll('nav ul a').forEach(a=>a.onclick=()=>document.querySelector('nav ul').classList.remove('open'));
+</script>
 </body>
 </html>

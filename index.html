@@ -1054,12 +1054,12 @@
         <label>Tell Us About Your Project</label>
         <textarea id="f-msg" placeholder="Describe your data, what you need, and your timeline..."></textarea>
       </div>
-      <button type="button" id="f-send" onclick="sendBrief()" class="btn-teal" style="width:100%; border:none; cursor:pointer; font-family:'Syne',sans-serif; font-size:1rem; padding:15px;">
-        Send Project Brief →
+      <button type="button" id="f-send" onclick="sendBrief('whatsapp')" class="btn-teal" style="width:100%; border:none; cursor:pointer; font-family:'Syne',sans-serif; font-size:1rem; padding:15px;">
+        Send on WhatsApp →
       </button>
-      <p style="font-size:.8rem;color:#8a94a6;margin-top:10px">Your details are sent to us by email through FormSubmit.</p>
+      <button type="button" onclick="sendBrief('email')" style="width:100%;margin-top:10px;background:none;border:1px solid #00c2a8;color:#00c2a8;border-radius:6px;padding:13px;cursor:pointer;font-size:1rem">Send by email</button>
+      <p style="font-size:.8rem;color:#8a94a6;margin-top:10px">Your message opens ready to send.</p>
       <p id="f-status" role="status" style="margin-top:10px;color:#00c2a8"></p>
-      <input type="text" id="f-honey" tabindex="-1" autocomplete="off" style="display:none">
     </div>
   </div>
 </section>
@@ -1078,18 +1078,14 @@
 </footer>
 
 <script>
-function sendBrief(){
-  const el=id=>document.getElementById(id), v=id=>el(id).value.trim();
-  const status=el('f-status');
-  if(!v('f-name')||!/^\S+@\S+\.\S+$/.test(v('f-email'))||!v('f-msg')){status.textContent='Please add your name, a valid email and your project details.';return;}
-  const form=document.createElement('form');
-  form.method='POST'; form.action='https://formsubmit.co/enkaydatapro@gmail.com';
-  const data={name:v('f-name'),email:v('f-email'),service:v('f-service'),message:v('f-msg'),
-    _subject:'New project brief: '+v('f-service'),_honey:el('f-honey').value,_next:'https://enkaydatapro.com/?sent=1#contact'};
-  for(const k in data){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=data[k];form.appendChild(i);}
-  document.body.appendChild(form); status.textContent='Sending...'; form.submit();
+function sendBrief(via){
+  const v=id=>document.getElementById(id).value.trim(), status=document.getElementById('f-status');
+  if(!v('f-name')||!v('f-msg')){status.textContent='Please add your name and your project details.';return;}
+  const body='Name: '+v('f-name')+'\nEmail: '+v('f-email')+'\nService: '+v('f-service')+'\n\n'+v('f-msg');
+  if(via==='email'){location.href='mailto:enkaydatapro@gmail.com?subject='+encodeURIComponent('Project brief: '+v('f-service'))+'&body='+encodeURIComponent(body);}
+  else{window.open('https://wa.me/27842928352?text='+encodeURIComponent(body),'_blank');}
+  status.textContent='Now press send in '+(via==='email'?'your email app.':'WhatsApp.');
 }
-if(location.search.includes('sent=1')) document.getElementById('f-status').textContent='Thank you. Your message has been sent.';
 document.querySelectorAll('nav ul a').forEach(a=>a.onclick=()=>document.querySelector('nav ul').classList.remove('open'));
 </script>
 </body>

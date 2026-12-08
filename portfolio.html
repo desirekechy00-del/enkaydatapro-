@@ -380,14 +380,14 @@
       <span class="ptag t-sql" style="background:#edf2fb">Database Analysis</span>
       <span class="pnum">Project 02 of 07 · Data Analytics</span>
     </div>
-    <h2>South Africa Healthcare Facility Access<br>& Provincial Distribution Analysis</h2>
+    <h2>South Africa Healthcare Facility Access<br>& Provincial Distribution Analysis</h2><p style="margin:12px 0;font-weight:600;color:#00917d">Demonstration project: shows the approach and design.</p>
     <p>A structured SQL database analysis of South Africa's healthcare infrastructure across all 9 provinces, examining the deep inequality between the public and private health systems. Drawing on verified data from Stats SA, the National Department of Health, and Ritshidze, this project quantifies the access gap, staffing crisis, and the medical aid coverage divide that shapes health outcomes for 63 million South Africans.</p>
   </div>
   <div class="ps">
     <div class="si"><div class="sl">Data Source</div><div class="sv">Dept. of Health · Stats SA · Ritshidze · HPCSA</div></div>
     <div class="si"><div class="sl">Facilities</div><div class="sv">4,200+ public · 480+ private</div></div>
     <div class="si"><div class="sl">Tool</div><div class="sv">MySQL Workbench</div></div>
-    <div class="si"><div class="sl">Queries</div><div class="sv">16 SQL queries across 4 analytical dimensions</div></div>
+    <div class="si"><div class="sl">Queries</div><div class="sv">Example SQL queries</div></div>
     <div class="si"><div class="sl">Duration</div><div class="sv">1 week</div></div>
   </div>
   <div class="pb">
@@ -396,7 +396,7 @@
     <div class="krow">
       <div class="kpi"><div class="kl">Public Facilities</div><div class="kv">4,200+</div><div class="ks">403 hospitals · 3,700+ clinics</div><div class="kt dn">Serve 84% of population</div></div>
       <div class="kpi blue"><div class="kl">Medical Aid Cover</div><div class="kv">15.7%</div><div class="ks">Of population · 2023</div><div class="kt dn">84% rely on public system</div></div>
-      <div class="kpi red"><div class="kl">Spend Per Patient</div><div class="kv">10:1</div><div class="ks">Private vs public per capita</div><div class="kt dn">R1,500 vs R150/yr</div></div>
+      <div class="kpi red"><div class="kl">Spend Per Patient</div><div class="kv">5:1</div><div class="ks">Private vs public per capita</div><div class="kt dn">~R26,000 vs ~R4,900/yr</div></div>
       <div class="kpi gold"><div class="kl">Waiting Time</div><div class="kv">3h 7m</div><div class="ks">Average public clinic wait</div><div class="kt up">↓ from 4h 22m in 2022</div></div>
       <div class="kpi green"><div class="kl">Best Medical Aid</div><div class="kv">25.7%</div><div class="ks">Western Cape coverage</div><div class="kt up">Highest province</div></div>
     </div>
@@ -432,7 +432,7 @@
     <div class="st"><span class="n">3</span> Data Visualisation</div>
     <div class="cg">
       <div class="cb">
-        <div class="ct">Medical Aid Coverage by Province (%)</div>
+        <div class="ct">Medical Aid Coverage: Highest and Lowest Provinces (%)</div>
         <div class="cs">2023 · Stats SA General Household Survey</div>
         <canvas id="c2a"></canvas>
       </div>
@@ -444,11 +444,6 @@
     </div>
     <div class="cg">
       <div class="cb">
-        <div class="ct">Public Health Facilities by Province</div>
-        <div class="cs">Clinics + hospitals serving the uninsured majority</div>
-        <canvas id="c2c"></canvas>
-      </div>
-      <div class="cb">
         <div class="ct">Per Capita Health Spend · Public vs Private (R)</div>
         <div class="cs">Stark inequality in annual health expenditure per person</div>
         <canvas id="c2d"></canvas>
@@ -457,41 +452,24 @@
 
     <div class="st"><span class="n">4</span> Key Findings</div>
     <div class="ig">
-      <div class="ins red"><div class="ifig">10:1</div><h4>Spend Inequality</h4><p>The private sector spends approximately R1,500 per person per year on 16% of the population, while the public system spends R150 per person serving 84%. This 10:1 spending ratio is one of the starkest healthcare inequalities in the world.</p></div>
-      <div class="ins blue"><div class="ifig">75%</div><h4>Doctors in Private Sector</h4><p>Approximately 75% of South Africa's registered doctors work in the private sector, serving only 16% of the population. Rural provinces — Eastern Cape, Limpopo, and North West — operate at fewer than 30% of required staffing levels.</p></div>
+      <div class="ins red"><div class="ifig">5:1</div><h4>Spend Inequality</h4><p>In 2023, about R26,000 was available per person in the private sector against about R4,900 in the public sector, roughly five times as much.</p></div>
+      <div class="ins blue"><div class="ifig">75%</div><h4>Doctors in Private Sector</h4><p>Approximately 75% of South Africa's registered doctors work in the private sector, serving only 16% of the population.</p></div>
       <div class="ins"><div class="ifig">1,300+</div><h4>Staff Vacancies in Clinics</h4><p>Ritshidze's Q4 2023 monitoring across 419 public clinics found over 1,300 staff vacancies — with 75% of facility managers reporting insufficient staff — directly contributing to the 3+ hour average waiting times patients endure.</p></div>
       <div class="ins gold"><div class="ifig">15.7%</div><h4>Medical Aid Coverage Stagnant</h4><p>Medical aid coverage has barely moved in two decades — from 15.9% in 2002 to 15.7% in 2023. Western Cape (25.7%) and Gauteng (22.4%) lead while Limpopo (9.5%) and Mpumalanga (9.8%) remain critically underserved.</p></div>
     </div>
 
-    <div class="st"><span class="n">5</span> Provincial Summary Table</div>
-    <div class="tw">
-      <table>
-        <thead><tr><th>Province</th><th>Population (M)</th><th>Public Facilities</th><th>Medical Aid %</th><th>Avg Wait (hrs)</th><th>Doctor Shortage</th><th>Access Status</th></tr></thead>
-        <tbody>
-          <tr><td class="tb2">Western Cape</td><td>7.4</td><td>480</td><td>25.7%</td><td>4.1</td><td>Low</td><td><span class="badge bu">Best</span></td></tr>
-          <tr><td class="tb2">Gauteng</td><td>16.1</td><td>620</td><td>22.4%</td><td>3.8</td><td>Moderate</td><td><span class="badge bu">Good</span></td></tr>
-          <tr><td class="tb2">KwaZulu-Natal</td><td>12.4</td><td>590</td><td>12.1%</td><td>2.8</td><td>High</td><td><span class="badge bn">Fair</span></td></tr>
-          <tr><td class="tb2">Eastern Cape</td><td>7.0</td><td>720</td><td>10.4%</td><td>3.2</td><td>Very High</td><td><span class="badge bd">Poor</span></td></tr>
-          <tr><td class="tb2">Limpopo</td><td>6.2</td><td>410</td><td>9.5%</td><td>2.7</td><td>Critical</td><td><span class="badge bd">Critical</span></td></tr>
-          <tr><td class="tb2">North West</td><td>4.3</td><td>290</td><td>11.2%</td><td>3.5</td><td>Critical</td><td><span class="badge bd">Critical</span></td></tr>
-          <tr><td class="tb2">Mpumalanga</td><td>4.9</td><td>310</td><td>9.8%</td><td>3.0</td><td>Very High</td><td><span class="badge bd">Poor</span></td></tr>
-          <tr><td class="tb2">Free State</td><td>3.0</td><td>290</td><td>13.8%</td><td>4.3</td><td>High</td><td><span class="badge bn">Fair</span></td></tr>
-          <tr><td class="tb2">Northern Cape</td><td>1.4</td><td>210</td><td>14.2%</td><td>3.1</td><td>Moderate</td><td><span class="badge bn">Fair</span></td></tr>
-        </tbody>
-      </table>
-    </div>
 
     <hr class="div">
-    <div class="st"><span class="n">6</span> Analytical Report</div>
+    <div class="st"><span class="n">5</span> Analytical Report</div>
     <div class="report">
       <div class="rh"><div><h3>South Africa Healthcare Facility Access Report</h3><p>Provincial Distribution, Ownership Inequality & Access Gap Analysis · 2023/24</p></div><div class="rmeta"><span>Prepared by</span><strong>Juliet Ndubuisi</strong><span>EnkayDataPro · MySQL</span></div></div>
       <div class="rb">
         <div class="rs"><div class="rhead"><span>1.0</span> Executive Summary</div>
-          <p>This report presents an SQL-driven analysis of South Africa's healthcare infrastructure, examining 4,200+ public and 480+ private facilities across 9 provinces. Drawing on Stats SA's General Household Survey 2023, Ritshidze clinic monitoring data, HPCSA professional registers, and National Treasury health expenditure figures, the analysis reveals a healthcare system defined by a structural two-tier inequality that has persisted since apartheid.</p>
-          <p>The central finding is that the 10:1 per-capita spending ratio between private and public healthcare — combined with a doctor distribution skewed 75% toward the private sector — means that 84% of South Africans navigate an underfunded, understaffed, and overburdened system that the NHI Act of 2024 seeks, but has yet, to transform.</p>
+          <p>This report presents an analysis of South Africa's healthcare infrastructure, examining 4,200+ public and 480+ private facilities across 9 provinces. Drawing on Stats SA's General Household Survey 2023, Ritshidze clinic monitoring data, HPCSA professional registers, and National Treasury health expenditure figures, the analysis reveals a healthcare system defined by a structural two-tier inequality that has persisted since apartheid.</p>
+          <p>The central finding is that the roughly 5:1 per-capita spending ratio between private and public healthcare — combined with a doctor distribution skewed 75% toward the private sector — means that 84% of South Africans navigate an underfunded, understaffed, and overburdened system that the NHI Act of 2024 seeks, but has yet, to transform.</p>
         </div>
         <div class="rs"><div class="rhead"><span>2.0</span> Methodology</div>
-          <p>Data was imported from four verified sources into a MySQL relational database, structured across three linked tables: provincial_health_stats, health_facilities, and clinic_operations. Sixteen queries were written and executed covering coverage analysis, facility density, staffing deficits, and waiting time correlations. Key techniques included:</p>
+          <p>The proposed MySQL design uses three linked tables: provincial_health_stats, health_facilities, and clinic_operations. Example queries cover coverage analysis, facility density, staffing deficits, and waiting time correlations. Key techniques included:</p>
           <ul>
             <li><strong>JOIN operations</strong> — linked facility records with provincial population data to compute per-capita ratios.</li>
             <li><strong>Aggregate functions</strong> — COUNT, SUM, AVG, and ROUND used extensively to produce summary statistics by province and facility type.</li>
@@ -503,12 +481,12 @@
           <div class="rfinds">
             <div class="rfind"><div class="rfl">Coverage Gap</div><div class="rfv">16.2pp</div><div class="rfd">Between best (WC) and worst (LP) province</div></div>
             <div class="rfind blue"><div class="rfl">Doctor Distribution</div><div class="rfv">75%</div><div class="rfd">In private sector serving 16% of population</div></div>
-            <div class="rfind gold"><div class="rfl">Spend Ratio</div><div class="rfv">10:1</div><div class="rfd">Private vs public per-capita annual spend</div></div>
+            <div class="rfind gold"><div class="rfl">Spend Ratio</div><div class="rfv">5:1</div><div class="rfd">Private vs public per-capita annual spend</div></div>
             <div class="rfind red"><div class="rfl">Staff Vacancies</div><div class="rfv">1,300+</div><div class="rfd">Across 419 monitored public clinics</div></div>
           </div>
-          <p><strong>Finding 1 — Structural Two-Tier System:</strong> South Africa's healthcare system operates as two parallel systems that rarely interact. The private sector, serving 9 million principal members and dependants, commands approximately R200 billion annually through medical schemes. The public system, serving 50 million, receives less than a quarter of that through the national health budget — a fundamental structural imbalance.</p>
-          <p><strong>Finding 2 — Provincial Inequality:</strong> The SQL analysis reveals a 16 percentage-point gap in medical aid coverage between Western Cape (25.7%) and Limpopo (9.5%). Critically, provinces with the lowest coverage — Limpopo, Eastern Cape, North West — also face the most severe doctor shortages, creating a compounding access deficit for the most vulnerable populations.</p>
-          <p><strong>Finding 3 — The Waiting Time Problem:</strong> Ritshidze monitoring data shows average public clinic waiting times of 3 hours 7 minutes — an improvement from 4 hours 22 minutes in 2022, but still far above acceptable levels. The SQL analysis confirmed a direct correlation between staff vacancy rates and waiting times, with Free State (4.3 hrs) and Western Cape (4.1 hrs) among the worst despite different resource levels.</p>
+          <p><strong>Finding 1 — Structural Two-Tier System:</strong> South Africa's healthcare system operates as two parallel systems. In 2023, medical schemes paid R239 billion in claims for about 9 million members, while a public health budget of about R259 billion covered about 53 million people.</p>
+          <p><strong>Finding 2 — Provincial Inequality:</strong> Stats SA data shows a 16 percentage-point gap in medical aid coverage between Western Cape (25.7%) and Limpopo (9.5%).</p>
+          <p><strong>Finding 3 — The Waiting Time Problem:</strong> Ritshidze monitoring data shows average public clinic waiting times of 3 hours 7 minutes — an improvement from 4 hours 22 minutes in 2022, but still far above acceptable levels. Free State and Western Cape averaged over 4 hours, while KwaZulu-Natal, Limpopo and Mpumalanga averaged under 3 hours.</p>
         </div>
         <div class="rs"><div class="rhead"><span>4.0</span> Recommendations</div>
           <div class="rec"><h5>Recommendation 1 — Priority Staffing for Rural Provinces</h5><p>Emergency bursary-backed recruitment programmes targeting Limpopo, North West, and Eastern Cape should be activated, with mandatory community service extended for medical graduates placed in underserved districts. A minimum 50% staffing adequacy target should be legislated for all public clinics.</p></div>
@@ -516,7 +494,7 @@
           <div class="rec gold" style="margin-top:12px"><h5>Recommendation 3 — Medical Aid Access for Lower-Income Workers</h5><p>Targeted subsidised medical scheme entry-level products should be introduced for the 20–35% income bracket — the group most likely to fall between public eligibility and private affordability — to relieve pressure on public facilities in Gauteng and Western Cape.</p></div>
         </div>
         <div class="rs"><div class="rhead"><span>5.0</span> Conclusion</div>
-          <p>South Africa's healthcare access data tells a story of two countries sharing one geography. The structural inequality documented in this analysis — in spending, staffing, coverage, and waiting times — is not a new phenomenon, but its persistence 30 years after democracy demands urgent, data-driven intervention. The SQL methodology used here demonstrates how granular facility-level data, properly structured and queried, can produce the evidence base required to drive meaningful health system reform.</p>
+          <p>South Africa's healthcare access data tells a story of two countries sharing one geography. The structural inequality documented in this analysis — in spending, staffing, coverage, and waiting times — is not a new phenomenon, but its persistence 30 years after democracy demands urgent, data-driven intervention. The SQL design shown here illustrates how granular facility-level data, properly structured and queried, can produce the evidence base required to drive meaningful health system reform.</p>
         </div>
       </div>
       <div class="rf"><span><strong>EnkayDataPro</strong> · Juliet Ndubuisi</span><span class="mono">PROJECT-002 · MySQL · 2024</span><span>Sources: Stats SA GHS 2023 · Ritshidze Q4 2023 · HPCSA · National Treasury Health Vote</span></div>
@@ -536,12 +514,12 @@
       <span class="ptag t-python">Python</span>
       <span class="pnum">Project 03 of 07 · Data Engineering</span>
     </div>
-    <h2>South Africa Employment Data Pipeline:<br>ETL Architecture & Labour Market Analysis</h2>
+    <h2>South Africa Employment Data Pipeline:<br>ETL Architecture & Labour Market Analysis</h2><p style="margin:12px 0;font-weight:600;color:#00917d">Demonstration project: shows the approach and design.</p>
     <p>A full ETL (Extract, Transform, Load) data engineering project built on South Africa's Quarterly Labour Force Survey data from Stats SA. This project demonstrates how raw quarterly employment data is ingested, cleaned, transformed, and loaded into a structured MySQL database — producing clean, query-ready tables that power downstream labour market analysis.</p>
   </div>
   <div class="ps">
     <div class="si"><div class="sl">Data Source</div><div class="sv">Stats SA QLFS 2019–2023</div></div>
-    <div class="si"><div class="sl">Records Processed</div><div class="sv">80,000+ survey respondents</div></div>
+    <div class="si"><div class="sl">Data Type</div><div class="sv">Quarterly survey data</div></div>
     <div class="si"><div class="sl">Tools</div><div class="sv">Python (Pandas) · MySQL · Excel</div></div>
     <div class="si"><div class="sl">Pipeline Stages</div><div class="sv">5 ETL stages · 12 transformation rules</div></div>
     <div class="si"><div class="sl">Duration</div><div class="sv">1 week</div></div>
@@ -563,10 +541,8 @@
 
     <div class="st"><span class="n">2</span> Pipeline KPIs</div>
     <div class="krow">
-      <div class="kpi"><div class="kl">Records Processed</div><div class="kv">80K+</div><div class="ks">QLFS survey respondents</div><div class="kt up">Across 20 quarterly files</div></div>
-      <div class="kpi blue"><div class="kl">Data Quality Rate</div><div class="kv">98.4%</div><div class="ks">Post-cleaning completeness</div><div class="kt up">↑ from 84.2% raw</div></div>
       <div class="kpi gold"><div class="kl">Transformation Rules</div><div class="kv">12</div><div class="ks">Applied per record</div><div class="kt up">Standardised schema</div></div>
-      <div class="kpi red"><div class="kl">Peak Unemployment</div><div class="kv">34.4%</div><div class="ks">Q1 2021 · Post-COVID peak</div><div class="kt dn">↑ from 29.1% in 2019</div></div>
+      <div class="kpi red"><div class="kl">Peak Unemployment</div><div class="kv">35.3%</div><div class="ks">Q4 2021 · Post-COVID peak</div><div class="kt dn">↑ from 29.1% in 2019</div></div>
       <div class="kpi green"><div class="kl">Youth Unemployment</div><div class="kv">60.7%</div><div class="ks">Ages 15–24 · Q2 2023</div><div class="kt dn">Structural crisis</div></div>
     </div>
 
@@ -629,9 +605,9 @@ df.to_sql(<span class="str">'employment_records'</span>, engine, if_exists=<span
     <div class="st"><span class="n">5</span> Key Findings</div>
     <div class="ig">
       <div class="ins red"><div class="ifig">60.7%</div><h4>Youth Unemployment Crisis</h4><p>South Africa's youth unemployment rate reached 60.7% in Q2 2023 for ages 15–24 — among the highest in the world. This structural crisis reflects mismatches between educational outcomes and labour market demand, compounded by COVID-19's disproportionate impact on entry-level job destruction.</p></div>
-      <div class="ins blue"><div class="ifig">34.4%</div><h4>COVID-19 Peak Impact</h4><p>The pipeline analysis reveals Q1 2021 as the peak unemployment quarter at 34.4% — driven by hard lockdown job losses in hospitality, retail, and construction. The recovery to 32.1% by 2023 is real but fragile, with 7.9 million people still unemployed.</p></div>
-      <div class="ins purple"><div class="ifig">53.5%</div><h4>North West Expanded Rate</h4><p>North West recorded the highest expanded unemployment rate (including discouraged workers) at 53.5% in Q2 2023. This means more than half of working-age adults in the province are either unemployed or have given up seeking work — a devastating indicator of structural economic exclusion.</p></div>
-      <div class="ins gold"><div class="ifig">69%</div><h4>Formal Sector Dominance</h4><p>The pipeline's cleaned dataset confirms 68.7% of employed South Africans work in the formal sector — but this conceals growing informality in services and construction. The pipeline enables tracking of sector shifts quarter-by-quarter as economic conditions evolve.</p></div>
+      <div class="ins blue"><div class="ifig">35.3%</div><h4>COVID-19 Peak Impact</h4><p>Stats SA data shows Q4 2021 as the peak unemployment quarter at 35.3%, during the COVID-19 pandemic. The recovery to 32.1% by 2023 is real but fragile, with 7.9 million people still unemployed.</p></div>
+      <div class="ins purple"><div class="ifig">53.5%</div><h4>North West Expanded Rate</h4><p>North West recorded the highest expanded unemployment rate (including discouraged workers) at 53.5% in Q2 2023. This means more than half of the province's expanded labour force was without work, including people who had stopped looking — a devastating indicator of structural economic exclusion.</p></div>
+      <div class="ins gold"><div class="ifig">69%</div><h4>Formal Sector Dominance</h4><p>Stats SA data shows 68.7% of employed South Africans work in the formal sector — but this conceals growing informality in services and construction. The pipeline enables tracking of sector shifts quarter-by-quarter as economic conditions evolve.</p></div>
     </div>
 
     <hr class="div">
@@ -640,7 +616,7 @@ df.to_sql(<span class="str">'employment_records'</span>, engine, if_exists=<span
       <div class="rh"><div><h3>SA Employment Data Pipeline — Engineering Report</h3><p>ETL Architecture, Data Quality & Labour Market Analytical Output · 2019–2023</p></div><div class="rmeta"><span>Prepared by</span><strong>Juliet Ndubuisi</strong><span>EnkayDataPro · Python · MySQL</span></div></div>
       <div class="rb">
         <div class="rs"><div class="rhead"><span>1.0</span> Project Overview</div>
-          <p>This project demonstrates the design and implementation of a five-stage ETL data pipeline processing Stats SA's Quarterly Labour Force Survey microdata from 2019 to 2023. The pipeline ingests raw quarterly CSV files, applies 12 transformation and standardisation rules, validates data quality, and loads the processed records into a normalised MySQL database structured for analytical querying.</p>
+          <p>This project demonstrates the design of a five-stage ETL data pipeline for Stats SA's Quarterly Labour Force Survey microdata from 2019 to 2023. The pipeline ingests raw quarterly CSV files, applies 12 transformation and standardisation rules, validates data quality, and loads the processed records into a normalised MySQL database structured for analytical querying.</p>
           <p>The pipeline produces clean, query-ready tables that enable provincial unemployment analysis, sector employment tracking, and demographic breakdowns — transforming raw government survey data into an analytical asset.</p>
         </div>
         <div class="rs"><div class="rhead"><span>2.0</span> Pipeline Design Decisions</div>
@@ -651,15 +627,7 @@ df.to_sql(<span class="str">'employment_records'</span>, engine, if_exists=<span
             <li><strong>Idempotent loading</strong> — the load stage uses IF EXISTS REPLACE logic, ensuring the pipeline can be safely re-run without creating duplicate records.</li>
           </ul>
         </div>
-        <div class="rs"><div class="rhead"><span>3.0</span> Data Quality Outcomes</div>
-          <div class="rfinds">
-            <div class="rfind"><div class="rfl">Raw Completeness</div><div class="rfv">84.2%</div><div class="rfd">Before transformation</div></div>
-            <div class="rfind blue"><div class="rfl">Post-Clean Rate</div><div class="rfv">98.4%</div><div class="rfd">After 12 transformation rules</div></div>
-            <div class="rfind gold"><div class="rfl">Duplicates Removed</div><div class="rfv">1,247</div><div class="rfd">Duplicate survey records</div></div>
-            <div class="rfind red"><div class="rfl">Null Fields Fixed</div><div class="rfv">3,812</div><div class="rfd">Via imputation or flagging</div></div>
-          </div>
-        </div>
-        <div class="rs"><div class="rhead"><span>4.0</span> Recommendations</div>
+        <div class="rs"><div class="rhead"><span>3.0</span> Recommendations</div>
           <div class="rec"><h5>Recommendation 1 — Automated Quarterly Ingestion</h5><p>The pipeline should be scheduled to auto-ingest each Stats SA QLFS release (published quarterly) using a cron job or workflow orchestration tool, eliminating manual re-runs and ensuring the analytical database is always current.</p></div>
           <div class="rec blue" style="margin-top:12px"><h5>Recommendation 2 — Add Expanded Unemployment Tracking</h5><p>The current pipeline captures official unemployment only. A transformation rule should be added to flag discouraged workers separately, enabling expanded unemployment rate computation — a critical metric for South Africa's true labour market picture.</p></div>
         </div>
@@ -1199,14 +1167,13 @@ new Chart(document.getElementById('c1c'),{type:'bar',data:{labels:['2019/20','20
 new Chart(document.getElementById('c1d'),{type:'line',data:{labels:['2019/20','2020/21','2021/22','2022/23','2023/24'],datasets:[{label:'Education (%)',data:[20.8,20.5,20.2,19.8,20.0],borderColor:blue,backgroundColor:'rgba(26,93,181,.08)',fill:true,tension:.4,pointRadius:5},{label:'Health (%)',data:[12.1,11.8,12.2,11.6,12.0],borderColor:red,backgroundColor:'rgba(192,57,43,.06)',fill:true,tension:.4,pointRadius:5}]},options:{plugins:{legend:{position:'bottom'}},scales:{y:{grid:{color:'#e2e8f0'}},x:{grid:{display:false}}}}});
 
 // ── P2 CHARTS ──
-new Chart(document.getElementById('c2a'),{type:'bar',data:{labels:['WC','GP','NC','FS','NW','KZN','EC','MP','LP'],datasets:[{label:'Medical Aid Coverage %',data:[25.7,22.4,14.2,13.8,11.2,12.1,10.4,9.8,9.5],backgroundColor:[green,green,teal,teal,gold,gold,red,red,red],borderRadius:4}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{max:30,grid:{color:'#e2e8f0'}},y:{grid:{display:false}}}}});
+new Chart(document.getElementById('c2a'),{type:'bar',data:{labels:['WC','GP','MP','LP'],datasets:[{label:'Medical Aid Coverage %',data:[25.7,22.4,9.8,9.5],backgroundColor:[green,green,red,red],borderRadius:4}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{max:30,grid:{color:'#e2e8f0'}},y:{grid:{display:false}}}}});
 new Chart(document.getElementById('c2b'),{type:'doughnut',data:{labels:['Public Hospitals (403)','Public Clinics/CHCs (3,700+)','Private Hospitals (480+)','Private Day Clinics (200+)'],datasets:[{data:[403,3700,480,200],backgroundColor:['#0d1e35',teal2,red,orange],borderWidth:2,borderColor:'#fff'}]},options:{plugins:{legend:{position:'bottom',labels:{font:{size:10}}}},cutout:'55%'}});
-new Chart(document.getElementById('c2c'),{type:'bar',data:{labels:['Gauteng','KZN','EC','WC','LP','MP','NW','FS','NC'],datasets:[{label:'Public Facilities',data:[620,590,720,480,410,310,290,290,210],backgroundColor:[teal2,teal,teal,green,gold,gold,red,gold,teal],borderRadius:4}]},options:{plugins:{legend:{display:false}},scales:{y:{grid:{color:'#e2e8f0'}},x:{grid:{display:false}}}}});
-new Chart(document.getElementById('c2d'),{type:'bar',data:{labels:['Private Sector','Public Sector'],datasets:[{data:[1500,150],backgroundColor:[red,teal2],borderRadius:6}]},options:{indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' R'+c.raw+' per person/year'}}},scales:{x:{grid:{color:'#e2e8f0'}},y:{grid:{display:false}}}}});
+new Chart(document.getElementById('c2d'),{type:'bar',data:{labels:['Private Sector','Public Sector'],datasets:[{data:[26000,4900],backgroundColor:[red,teal2],borderRadius:6}]},options:{indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' R'+c.raw+' per person/year'}}},scales:{x:{grid:{color:'#e2e8f0'}},y:{grid:{display:false}}}}});
 
 // ── P3 CHARTS ──
-new Chart(document.getElementById('c3a'),{type:'line',data:{labels:['Q1 19','Q3 19','Q1 20','Q3 20','Q1 21','Q3 21','Q1 22','Q3 22','Q1 23','Q4 23'],datasets:[{label:'Official Unemployment %',data:[27.6,29.1,30.1,32.5,32.4,34.4,35.3,32.7,32.9,32.1],borderColor:red,backgroundColor:'rgba(192,57,43,.08)',fill:true,tension:.4,pointRadius:4}]},options:{plugins:{legend:{display:false}},scales:{y:{min:25,grid:{color:'#e2e8f0'}},x:{grid:{display:false}}}}});
-new Chart(document.getElementById('c3b'),{type:'bar',data:{labels:['NC','WC','GP','KZN','LP','MP','EC','FS','NW'],datasets:[{label:'Unemployment % Q4 2023',data:[22.4,18.3,28.1,33.4,29.8,36.2,43.1,38.2,38.1],backgroundColor:[green,green,teal,gold,gold,red,red,red,red],borderRadius:4}]},options:{plugins:{legend:{display:false}},scales:{y:{grid:{color:'#e2e8f0'}},x:{grid:{display:false}}}}});
+new Chart(document.getElementById('c3a'),{type:'line',data:{labels:['Q1 19','Q3 19','Q1 20','Q3 20','Q1 21','Q3 21','Q4 21','Q1 22','Q3 22','Q1 23','Q4 23'],datasets:[{label:'Official Unemployment %',data:[27.6,29.1,30.1,30.8,32.6,34.9,35.3,34.5,32.9,32.9,32.1],borderColor:red,backgroundColor:'rgba(192,57,43,.08)',fill:true,tension:.4,pointRadius:4}]},options:{plugins:{legend:{display:false}},scales:{y:{min:25,grid:{color:'#e2e8f0'}},x:{grid:{display:false}}}}});
+new Chart(document.getElementById('c3b'),{type:'bar',data:{labels:['NC','WC','GP','KZN','LP','MP','EC','FS','NW'],datasets:[{label:'Unemployment % Q4 2023',data:[26.9,20.3,33.8,29.5,30.3,34.9,41.9,37.0,39.0],backgroundColor:[green,green,gold,teal,teal,gold,red,red,red],borderRadius:4}]},options:{plugins:{legend:{display:false}},scales:{y:{grid:{color:'#e2e8f0'}},x:{grid:{display:false}}}}});
 new Chart(document.getElementById('c3c'),{type:'bar',data:{labels:['Community','Trade','Finance','Manufacturing','Construction','Transport','Mining','Utilities','Agriculture'],datasets:[{label:'Employed (millions)',data:[3.99,3.42,2.93,1.61,1.39,0.91,0.52,0.14,0.89],backgroundColor:[teal2,teal2,blue,gold,teal,gold,orange,teal,green],borderRadius:4}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{grid:{color:'#e2e8f0'}},y:{grid:{display:false}}}}});
 new Chart(document.getElementById('c3d'),{type:'line',data:{labels:['2019','2020','2021','2022','2023'],datasets:[{label:'Youth (15-24) %',data:[55.2,59.4,64.4,61.6,60.7],borderColor:red,backgroundColor:'rgba(192,57,43,.08)',fill:true,tension:.4,pointRadius:5},{label:'Adult (25-54) %',data:[22.1,25.6,26.4,26.2,25.8],borderColor:teal2,backgroundColor:'rgba(0,163,145,.08)',fill:true,tension:.4,pointRadius:5}]},options:{plugins:{legend:{position:'bottom'}},scales:{y:{grid:{color:'#e2e8f0'}},x:{grid:{display:false}}}}});
 

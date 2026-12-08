@@ -1054,10 +1054,12 @@
         <label>Tell Us About Your Project</label>
         <textarea id="f-msg" placeholder="Describe your data, what you need, and your timeline..."></textarea>
       </div>
-      <button type="button" onclick="sendBrief()" class="btn-teal" style="width:100%; border:none; cursor:pointer; font-family:'Syne',sans-serif; font-size:1rem; padding:15px;">
+      <button type="button" id="f-send" onclick="sendBrief()" class="btn-teal" style="width:100%; border:none; cursor:pointer; font-family:'Syne',sans-serif; font-size:1rem; padding:15px;">
         Send Project Brief →
       </button>
-      <p style="font-size:.8rem;color:#8a94a6;margin-top:10px">Opens your email app with your brief filled in. Press send there.</p>
+      <p style="font-size:.8rem;color:#8a94a6;margin-top:10px">Your details are sent to us by email through FormSubmit.</p>
+      <p id="f-status" role="status" style="margin-top:10px;color:#00c2a8"></p>
+      <input type="text" id="f-honey" tabindex="-1" autocomplete="off" style="display:none">
     </div>
   </div>
 </section>
@@ -1076,11 +1078,25 @@
 </footer>
 
 <script>
-function sendBrief(){
-  const v=id=>document.getElementById(id).value.trim();
-  if(!v('f-name')||!v('f-email')||!v('f-msg')){alert('Please add your name, email and project details.');return;}
-  location.href='mailto:enkaydatapro@gmail.com?subject='+encodeURIComponent('Project brief: '+v('f-service'))+
-   '&body='+encodeURIComponent('Name: '+v('f-name')+'\nEmail: '+v('f-email')+'\n\n'+v('f-msg'));
+async function sendBrief(){
+  const el=id=>document.getElementById(id), v=id=>el(id).value.trim();
+  const status=el('f-status'), btn=el('f-send');
+  if(!v('f-name')||!/^\S+@\S+\.\S+$/.test(v('f-email'))||!v('f-msg')){status.textContent='Please add your name, a valid email and your project details.';return;}
+  if(el('f-honey').value) return;
+  btn.disabled=true; status.textContent='Sending...';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/enkaydatapro@gmail.com',{method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({name:v('f-name'),email:v('f-email'),service:v('f-service'),message:v('f-msg'),_subject:'New project brief: '+v('f-service')})});
+    const d=await r.json();
+    if(!r.ok||String(d.success)!=='true') throw new Error(d.message||r.status);
+    status.textContent='Thank you. Your message has been sent.';
+    el('f-name').value=el('f-email').value=el('f-msg').value='';
+  }catch(e){
+    console.error(e);
+    status.textContent='Sorry, that did not send. Please email enkaydatapro@gmail.com or WhatsApp +27 84 292 8352.';
+  }
+  btn.disabled=false;
 }
 document.querySelectorAll('nav ul a').forEach(a=>a.onclick=()=>document.querySelector('nav ul').classList.remove('open'));
 </script>
